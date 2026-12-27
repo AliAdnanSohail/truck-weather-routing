@@ -1,0 +1,14 @@
+# Render Blueprint: one free Docker web service that serves the API and the UI.
+services:
+  - type: web
+    name: truck-weather-routing
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health/
+    autoDeploy: true
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true

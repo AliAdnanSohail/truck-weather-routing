@@ -1,0 +1,37 @@
+[project]
+name = "truck-weather-routing"
+version = "1.0.0"
+description = "Weather-aware truck routing API"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM", "PTH", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["config", "planner"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["planner", "config"]
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+
+[tool.coverage.run]
+source = ["planner"]
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+skip_covered = true
